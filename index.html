@@ -853,7 +853,7 @@ $('#shareBtn').addEventListener('click',function(){
       for(var s=1;s<=n;s++)mark(last.x+dx*s/n,last.y+dy*s/n);
     }else{cx.arc(x,y,brush/2,0,7);cx.fill();mark(x,y)}
     last={x:x,y:y};
-    if(hit/total>.45)reveal();
+    if(hit/total>.08)reveal();
   }
   function music(){if(window.__playMusic)window.__playMusic()}
   function reveal(){
@@ -869,7 +869,7 @@ $('#shareBtn').addEventListener('click',function(){
     var p=pos(e);scratch(p.x,p.y);music();
   });
   cv.addEventListener('pointermove',function(e){if(!drawing||done)return;var p=pos(e);scratch(p.x,p.y)});
-  ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){drawing=false;last=null;music()})});
+  ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){drawing=false;last=null;music();if(hit>0)reveal()})});
   cv.addEventListener('touchend',music);
   document.getElementById('scSkip').addEventListener('click',reveal);
   cover.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')reveal()});

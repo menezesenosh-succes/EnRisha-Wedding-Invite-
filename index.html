@@ -627,30 +627,7 @@ function sprig(path,opt){
 }
 $$('#heroBranch .stem').forEach(function(p){sprig(p,{n:9,size:15,cls:'draw',draw:true})});
 $$('#wreath path').forEach(function(p){sprig(p,{n:9,size:12})});
-
-/* ---------- Roce scene: palm leaflets, mirrored palm, mango-leaf toran ---------- */
 var roce=$('#roceScene');
-(function(){
-  $$('.frond',roce).forEach(function(p){
-    var L=p.getTotalLength(),g=p.parentNode;
-    for(var s=8;s<L-3;s+=5){
-      var a=p.getPointAtLength(s),b=p.getPointAtLength(s+1),ang=Math.atan2(b.y-a.y,b.x-a.x),len=4+13*(1-s/L);
-      [1,-1].forEach(function(side){
-        var th=ang+side*.85;
-        g.insertBefore(el('line',{'class':'leaflet',x1:a.x.toFixed(1),y1:a.y.toFixed(1),x2:(a.x+Math.cos(th)*len).toFixed(1),y2:(a.y+Math.sin(th)*len+len*.25).toFixed(1)}),g.lastElementChild);
-      });
-    }
-  });
-  var L=$('#palmL',roce),R=L.cloneNode(true);R.id='palmR';
-  var wrap=el('g',{transform:'translate(480 0) scale(-1 1)'});wrap.appendChild(R);L.parentNode.insertBefore(wrap,L.nextSibling);
-  var anim=R.querySelector('.fronds animateTransform');if(anim)anim.setAttribute('begin','-2.3s');
-  var tor=$('#toran path',roce),TL=tor.getTotalLength(),tg=$('#toran',roce);
-  for(var i=0;i<=10;i++){
-    var pt=tor.getPointAtLength(TL*(.05+.9*i/10));
-    tg.appendChild(el('use',{href:'#mango','class':i%2?'sg':'ol',transform:'translate('+pt.x.toFixed(1)+' '+(pt.y+1).toFixed(1)+') rotate('+(90+(i%2?6:-6))+') scale(.72)'}));
-  }
-})();
-
 /* ---------- Reception scene: fairy-light bulbs ---------- */
 var rec=$('#recScene');
 (function(){

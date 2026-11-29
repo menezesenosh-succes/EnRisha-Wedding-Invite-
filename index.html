@@ -569,7 +569,7 @@ var MAPS_URL='https://www.google.com/maps/place/Flora+Banquet+Hall/@13.0140879,7
 var VENUE='KR Inn, Flora Banquet Hall, 16-17, NH 75, Old Madras Rd, Krishnarajapuram, Bengaluru, Karnataka 560036';
 var TARGET=Date.parse('2026-12-13T10:00:00+05:30');
 /* Optional: set to an audio file URL (e.g. "music.mp3") to play your own song instead of the built-in soft instrumental. */
-var MUSIC_URL='';
+var MUSIC_URL='music.mp3';
 
 function $(s,c){return (c||document).querySelector(s)}
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
@@ -758,6 +758,13 @@ $('#shareBtn').addEventListener('click',function(){
     on=!on;btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Pause background music':'Play background music');
     on?start():stop();
   });
+       function firstTap(e){
+    document.removeEventListener('click',firstTap,true);
+    if(on||btn.contains(e.target))return;
+    on=true;btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Pause background music');
+    start();
+  }
+  document.addEventListener('click',firstTap,true);
   document.addEventListener('visibilitychange',function(){if(document.hidden&&on){on=false;btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Play background music');stop()}});
 })();
 

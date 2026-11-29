@@ -898,7 +898,7 @@ $('#shareBtn').addEventListener('click',function(){
 (function(){
   var h=document.getElementById('scrollHand');if(!h)return;
   h.addEventListener('click',function(){window.scrollBy({top:window.innerHeight*.85,behavior:'smooth'})});
-  function upd(){var end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-40;h.classList.toggle('hide',end)}
+  var gone=false;function upd(){if(gone)return;if(window.scrollY>60){gone=true;h.classList.add('hide');setTimeout(function(){h.style.display='none'},600)}}
   window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 })();
 </script>

@@ -758,13 +758,20 @@ $('#shareBtn').addEventListener('click',function(){
     on=!on;btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Pause background music':'Play background music');
     on?start():stop();
   });
-       function firstTap(e){
-    document.removeEventListener('click',firstTap,true);
+         function setOn(v){on=v;btn.setAttribute('aria-pressed',v);btn.setAttribute('aria-label',v?'Pause background music':'Play background music');}
+  var evs=['pointerdown','touchend','keydown','click'];
+  function unlock(e){
+    evs.forEach(function(t){document.removeEventListener(t,unlock,true)});
     if(on||btn.contains(e.target))return;
-    on=true;btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Pause background music');
-    start();
+    setOn(true);start();
   }
-  document.addEventListener('click',firstTap,true);
+  function tryAutoplay(){
+    audio=new Audio(MUSIC_URL);audio.loop=true;audio.volume=.5;
+    audio.play().then(function(){setOn(true)}).catch(function(){
+      evs.forEach(function(t){document.addEventListener(t,unlock,true)});
+    });
+  }
+  if(MUSIC_URL)tryAutoplay();
   document.addEventListener('visibilitychange',function(){if(document.hidden&&on){on=false;btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Play background music');stop()}});
 })();
 
